@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUXORA - Parfums de Luxe</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: '#D4AF37',
+                        darkGold: '#B8941F'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .float-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+        .hero-bg {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('https://images.unsplash.com/photo-1541643600914-78b084683601?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        @media (max-width: 768px) {
+            .hero-bg {
+                background-attachment: scroll;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-serif">
+    <!-- Interface Client -->
+    <div id="clientInterface" class="min-h-screen">
+        <!-- Header -->
+        <header class="bg-white shadow-lg sticky top-0 z-50">
+            <div class="container mx-auto px-4 sm:px-6 py-4">
+                <div class="flex justify-between items-center">
+                    <div class="flex items-center">
+                        <div class="text-2xl sm:text-3xl font-bold text-gray-800">
+                            <span class="text-gold">💎</span> LUXORA
+                        </div>
+                    </div>
+                    
+                    <!-- Menu desktop -->
+                    <nav class="hidden md:flex space-x-8">
+                        <a href="#" class="text-gray-700 hover:text-gold transition duration-300">Accueil</a>
+                        <a href="#produits" class="text-gray-700 hover:text-gold transition duration-300">Produits</a>
+                        <a href="#contact" class="text-gray-700 hover:text-gold transition duration-300">Contact</a>
+                    </nav>
+                    
+                    <!-- Boutons mobile et admin -->
+                    <div class="flex items-center space-x-2">
+                        <button onclick="showAdminLogin()" class="text-xs sm:text-sm text-gray-500 hover:text-gold transition duration-300">Admin</button>
+                        <button onclick="toggleMobileMenu()" class="md:hidden text-gray-700 hover:text-gold transition duration-300">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Menu mobile -->
+                <nav id="mobileMenu" class="hidden md:hidden mt-4 pb-4 border-t border-gray-200">
+                    <div class="flex flex-col space-y-3 pt-4">
+                        <a href="#" onclick="closeMobileMenu()" class="text-gray-700 hover:text-gold transition duration-300 py-2">Accueil</a>
+                        <a href="#produits" onclick="closeMobileMenu()" class="text-gray-700 hover:text-gold transition duration-300 py-2">Produits</a>
+                        <a href="#contact" onclick="closeMobileMenu()" class="text-gray-700 hover:text-gold transition duration-300 py-2">Contact</a>
+                    </div>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Section Hero -->
+        <section class="hero-bg min-h-screen flex items-center justify-center text-white">
+            <div class="text-center max-w-4xl px-4 sm:px-6 py-8">
+                <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold mb-4 sm:mb-6 leading-tight">
+                    Découvrez nos parfums de luxe
+                </h1>
+                <p class="text-base sm:text-lg md:text-xl lg:text-2xl mb-6 sm:mb-8 opacity-90 px-2">
+                    Une collection exclusive de fragrances raffinées pour les connaisseurs
+                </p>
+                <button onclick="scrollToProducts()" class="bg-gold hover:bg-darkGold text-black font-bold py-3 px-6 sm:py-4 sm:px-8 rounded-full text-base sm:text-lg transition duration-300 transform hover:scale-105">
+                    Acheter maintenant
+                </button>
+            </div>
+        </section>
+
+
+
+        <!-- Section Produits -->
+        <section id="produits" class="py-12 sm:py-16 lg:py-20 bg-white">
+            <div class="container mx-auto px-4 sm:px-6">
+                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-center mb-8 sm:mb-12 lg:mb-16 text-gray-800">Nos Parfums Exclusifs</h2>
+                <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
+                    <!-- Les produits seront générés ici -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer id="contact" class="bg-gray-900 text-white py-8 sm:py-12">
+            <div class="container mx-auto px-4 sm:px-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                    <div class="sm:col-span-2 lg:col-span-1">
+                        <h3 class="text-xl sm:text-2xl font-bold mb-3 sm:mb-4 text-gold">💎 LUXORA</h3>
+                        <p class="text-gray-300 text-sm sm:text-base">Votre destination pour les parfums de luxe les plus raffinés.</p>
+                    </div>
+                    <div>
+                        <h4 class="text-base sm:text-lg font-semibold mb-3 sm:mb-4">Réseaux Sociaux</h4>
+                        <div class="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-4">
+                            <a href="https://instagram.com/mc-oussama-7" target="_blank" class="text-pink-400 hover:text-pink-300 transition duration-300 text-sm sm:text-base">📷 @mc-oussama-7</a>
+                            <a href="https://wa.me/212720962072" target="_blank" class="text-green-400 hover:text-green-300 transition duration-300 text-sm sm:text-base">📱 WhatsApp</a>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="text-base sm:text-lg font-semibold mb-3 sm:mb-4">Contact</h4>
+                        <div class="space-y-1 text-sm sm:text-base">
+                            <p class="text-gray-300">📧 contact@luxora.com</p>
+                            <p class="text-gray-300">📞 0720962072</p>
+                            <p class="text-gray-300">📍 Paris, France</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="border-t border-gray-700 mt-6 sm:mt-8 pt-6 sm:pt-8 text-center">
+                    <p class="text-gray-400 text-sm sm:text-base">&copy; 2024 LUXORA. Tous droits réservés.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Interface Admin Login -->
+    <div id="adminLogin" class="hidden min-h-screen bg-gray-100 flex items-center justify-center">
+        <div class="bg-white p-8 rounded-lg shadow-lg w-full max-w-md">
+            <h2 class="text-2xl font-bold mb-6 text-center text-gray-800">Connexion Admin</h2>
+            <form onsubmit="adminLogin(event)">
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Email</label>
+                    <input type="email" id="adminEmail" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-gold" required>
+                </div>
+                <div class="mb-6">
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Mot de passe</label>
+                    <input type="password" id="adminPassword" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-gold" required>
+                </div>
+                <button type="submit" class="w-full bg-gold hover:bg-darkGold text-black font-bold py-2 px-4 rounded-lg transition duration-300">
+                    Se connecter
+                </button>
+                <button type="button" onclick="showClientInterface()" class="w-full mt-2 text-gray-600 hover:text-gray-800 transition duration-300">
+                    Retour au site
+                </button>
+            </form>
+            <div class="mt-4 p-3 bg-blue-50 rounded text-sm text-blue-700">
+                <strong>Demo:</strong> oussama.mcfgh7@gmail.com / oussama
+            </div>
+        </div>
+    </div>
+
+    <!-- Interface Admin Dashboard -->
+    <div id="adminDashboard" class="hidden min-h-screen bg-gray-100">
+        <header class="bg-white shadow-sm">
+            <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+                <h1 class="text-2xl font-bold text-gray-800">💎 LUXORA - Admin</h1>
+                <button onclick="showClientInterface()" class="text-gray-600 hover:text-gray-800 transition duration-300">
+                    Retour au site
+                </button>
+            </div>
+        </header>
+
+        <div class="container mx-auto px-6 py-8">
+            <!-- Stats -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <h3 class="text-lg font-semibold text-gray-700">Produits</h3>
+                    <p class="text-3xl font-bold text-gold" id="productCount">0</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <h3 class="text-lg font-semibold text-gray-700">Commandes</h3>
+                    <p class="text-3xl font-bold text-green-600">24</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <h3 class="text-lg font-semibold text-gray-700">Messages</h3>
+                    <p class="text-3xl font-bold text-blue-600">12</p>
+                </div>
+            </div>
+
+            <!-- Ajouter Produit -->
+            <div class="bg-white p-6 rounded-lg shadow mb-8">
+                <h2 class="text-xl font-bold mb-4 text-gray-800">➕ Ajouter un nouveau produit</h2>
+                <form onsubmit="addProduct(event)" class="space-y-6">
+                    <!-- Nom du produit -->
+                    <div>
+                        <label class="block text-gray-700 text-sm font-bold mb-2">Nom du produit</label>
+                        <input type="text" id="productName" placeholder="Ex: Essence Royale" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-gold" required>
+                    </div>
+
+                    <!-- Prix -->
+                    <div>
+                        <label class="block text-gray-700 text-sm font-bold mb-2">Prix (dh)</label>
+                        <input type="number" id="productPrice" placeholder="Ex: 120" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-gold" required>
+                    </div>
+
+                    <!-- Description -->
+                    <div>
+                        <label class="block text-gray-700 text-sm font-bold mb-2">Description</label>
+                        <textarea id="productDescription" placeholder="Description détaillée du produit..." class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-gold h-24 resize-none" required></textarea>
+                    </div>
+
+                    <!-- Image principale -->
+                    <div>
+                        <label class="block text-gray-700 text-sm font-bold mb-2">Image principale du produit</label>
+                        <input type="url" id="mainImageUrl" placeholder="https://exemple.com/image.jpg" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-gold" required>
+                    </div>
+
+                    <!-- Images supplémentaires (optionnel) -->
+                    <div>
+                        <label class="block text-gray-700 text-sm font-bold mb-2">Images supplémentaires (optionnel)</label>
+                        
+                        <!-- Liste des images supplémentaires -->
+                        <div id="additionalImagesList" class="mb-4 space-y-2"></div>
+                        
+                        <!-- Ajouter une image supplémentaire -->
+                        <div class="border-2 border-dashed border-gray-300 rounded-lg p-4">
+                            <input type="url" id="additionalImageUrl" placeholder="https://exemple.com/image-supplementaire.jpg" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-gold mb-3">
+                            <button type="button" onclick="addAdditionalImage()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg transition duration-300">
+                                ➕ Ajouter cette image
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full bg-gold hover:bg-darkGold text-black font-bold py-3 px-6 rounded-lg transition duration-300 text-lg">
+                        ➕ Ajouter le produit
+                    </button>
+                </form>
+            </div>
+
+            <!-- Liste des Produits -->
+            <div class="bg-white rounded-lg shadow">
+                <div class="p-6 border-b">
+                    <h2 class="text-xl font-bold text-gray-800">Gestion des Produits</h2>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Produit</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Nom</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Prix</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminProductsList" class="bg-white divide-y divide-gray-200">
+                            <!-- Les produits seront listés ici -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Panier Modal -->
+    <div id="cartModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+        <div class="bg-white p-4 sm:p-6 rounded-lg shadow-xl max-w-md w-full max-h-[90vh] overflow-y-auto">
+            <h3 class="text-lg sm:text-xl font-bold mb-4 text-gray-800">🛒 Panier</h3>
+            <div id="cartItems" class="mb-4 max-h-60 overflow-y-auto">
+                <!-- Items du panier -->
+            </div>
+            <div class="border-t pt-4">
+                <div class="flex justify-between items-center mb-4">
+                    <span class="font-bold text-sm sm:text-base">Total:</span>
+                    <span id="cartTotal" class="font-bold text-black tracking-wide text-sm sm:text-base">0 dh</span>
+                </div>
+                <div class="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-2">
+                    <button onclick="closeCart()" class="flex-1 bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-2 px-4 rounded transition duration-300 text-sm sm:text-base">
+                        Fermer
+                    </button>
+                    <button onclick="checkout()" class="flex-1 bg-gold hover:bg-darkGold text-black font-bold py-2 px-4 rounded transition duration-300 text-sm sm:text-base">
+                        Commander
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Données des produits
+        let products = [
+            { 
+                id: 1, 
+                name: "Essence Royale", 
+                price: 120, 
+                image: "🌹", 
+                description: "Un parfum floral sophistiqué",
+                images: ["https://images.unsplash.com/photo-1541643600914-78b084683601?w=400", "https://images.unsplash.com/photo-1588405748880-12d1d2a59d32?w=400"],
+                links: [
+                    { name: "Site officiel", url: "https://example.com" },
+                    { name: "Avis clients", url: "https://reviews.example.com" }
+                ]
+            },
+            { 
+                id: 2, 
+                name: "Mystique Noir", 
+                price: 150, 
+                image: "🖤", 
+                description: "Fragrance mystérieuse et envoûtante",
+                images: ["https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=400"],
+                links: [
+                    { name: "Guide d'utilisation", url: "https://guide.example.com" }
+                ]
+            },
+            { 
+                id: 3, 
+                name: "Lumière Dorée", 
+                price: 180, 
+                image: "✨", 
+                description: "Parfum lumineux aux notes dorées",
+                images: [],
+                links: []
+            },
+            { 
+                id: 4, 
+                name: "Velours Blanc", 
+                price: 140, 
+                image: "🤍", 
+                description: "Douceur et élégance réunies",
+                images: ["https://images.unsplash.com/photo-1563170351-be82bc888aa4?w=400", "https://images.unsplash.com/photo-1594736797933-d0401ba2fe65?w=400", "https://images.unsplash.com/photo-1615634260167-c8cdede054de?w=400"],
+                links: []
+            },
+            { 
+                id: 5, 
+                name: "Ambre Précieux", 
+                price: 200, 
+                image: "🧡", 
+                description: "Notes ambrées et précieuses",
+                images: [],
+                links: [
+                    { name: "Histoire du parfum", url: "https://history.example.com" },
+                    { name: "Boutique", url: "https://shop.example.com" }
+                ]
+            },
+            { 
+                id: 6, 
+                name: "Cristal Bleu", 
+                price: 160, 
+                image: "💙", 
+                description: "Fraîcheur cristalline",
+                images: ["https://images.unsplash.com/photo-1541643600914-78b084683601?w=400"],
+                links: []
+            }
+        ];
+
+        let cart = [];
+        let nextProductId = 7;
+
+        // Navigation et interface
+        function showAdminLogin() {
+            document.getElementById('clientInterface').classList.add('hidden');
+            document.getElementById('adminLogin').classList.remove('hidden');
+            document.getElementById('adminDashboard').classList.add('hidden');
+        }
+
+        function showClientInterface() {
+            document.getElementById('clientInterface').classList.remove('hidden');
+            document.getElementById('adminLogin').classList.add('hidden');
+            document.getElementById('adminDashboard').classList.add('hidden');
+        }
+
+        function showAdminDashboard() {
+            document.getElementById('clientInterface').classList.add('hidden');
+            document.getElementById('adminLogin').classList.add('hidden');
+            document.getElementById('adminDashboard').classList.remove('hidden');
+            updateAdminView();
+        }
+
+        function scrollToProducts() {
+            document.getElementById('produits').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Menu mobile
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.toggle('hidden');
+        }
+
+        function closeMobileMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.add('hidden');
+        }
+
+        // Authentification admin
+        function adminLogin(event) {
+            event.preventDefault();
+            const email = document.getElementById('adminEmail').value;
+            const password = document.getElementById('adminPassword').value;
+            
+            if (email === 'oussama.mcfgh7@gmail.com' && password === 'oussama') {
+                showAdminDashboard();
+            } else {
+                alert('Identifiants incorrects');
+            }
+        }
+
+        // Gestion des produits
+        function renderProducts() {
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = products.map(product => `
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden transform hover:scale-105 transition duration-300">
+                    <div class="h-48 bg-gradient-to-br from-purple-100 to-pink-100 flex items-center justify-center overflow-hidden relative">
+                        ${product.images && product.images.length > 0 ? 
+                            `<div class="w-full h-full relative">
+                                <img src="${product.images[0]}" alt="${product.name}" class="w-full h-full object-cover" id="productImg${product.id}">
+                                ${product.images.length > 1 ? 
+                                    `<div class="absolute bottom-2 right-2 bg-black bg-opacity-50 text-white text-xs px-2 py-1 rounded">
+                                        1/${product.images.length}
+                                    </div>
+                                    <button onclick="nextProductImage(${product.id})" class="absolute right-2 top-1/2 transform -translate-y-1/2 bg-black bg-opacity-50 text-white w-8 h-8 rounded-full hover:bg-opacity-70 transition duration-300">
+                                        ›
+                                    </button>
+                                    <button onclick="prevProductImage(${product.id})" class="absolute left-2 top-1/2 transform -translate-y-1/2 bg-black bg-opacity-50 text-white w-8 h-8 rounded-full hover:bg-opacity-70 transition duration-300">
+                                        ‹
+                                    </button>` : ''
+                                }
+                            </div>` :
+                            `<span class="text-6xl">${product.image}</span>`
+                        }
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-gray-800">${product.name}</h3>
+                        <p class="text-gray-600 mb-4">${product.description}</p>
+                        ${product.links && product.links.length > 0 ? 
+                            `<div class="mb-4">
+                                <p class="text-sm font-semibold text-gray-700 mb-2">Liens utiles:</p>
+                                <div class="flex flex-wrap gap-2">
+                                    ${product.links.map(link => 
+                                        `<a href="${link.url}" target="_blank" class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded hover:bg-blue-200 transition duration-300">
+                                            🔗 ${link.name}
+                                        </a>`
+                                    ).join('')}
+                                </div>
+                            </div>` : ''
+                        }
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-black tracking-wide">${product.price} dh</span>
+                            <button onclick="addToCart(${product.id})" class="bg-gold hover:bg-darkGold text-black font-bold py-2 px-4 rounded-full transition duration-300">
+                                Ajouter au panier
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+
+
+        // Variables pour l'admin
+        let adminUploadedImageUrl = null;
+        let currentImageIndexes = {}; // Pour suivre l'index de l'image actuelle pour chaque produit
+
+        // Navigation des images produits
+        function nextProductImage(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product || !product.images || product.images.length <= 1) return;
+            
+            if (!currentImageIndexes[productId]) currentImageIndexes[productId] = 0;
+            currentImageIndexes[productId] = (currentImageIndexes[productId] + 1) % product.images.length;
+            
+            const imgElement = document.getElementById(`productImg${productId}`);
+            const counterElement = imgElement.parentElement.querySelector('.absolute.bottom-2.right-2');
+            
+            if (imgElement) {
+                imgElement.src = product.images[currentImageIndexes[productId]];
+            }
+            if (counterElement) {
+                counterElement.textContent = `${currentImageIndexes[productId] + 1}/${product.images.length}`;
+            }
+        }
+
+        function prevProductImage(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product || !product.images || product.images.length <= 1) return;
+            
+            if (!currentImageIndexes[productId]) currentImageIndexes[productId] = 0;
+            currentImageIndexes[productId] = currentImageIndexes[productId] === 0 ? 
+                product.images.length - 1 : currentImageIndexes[productId] - 1;
+            
+            const imgElement = document.getElementById(`productImg${productId}`);
+            const counterElement = imgElement.parentElement.querySelector('.absolute.bottom-2.right-2');
+            
+            if (imgElement) {
+                imgElement.src = product.images[currentImageIndexes[productId]];
+            }
+            if (counterElement) {
+                counterElement.textContent = `${currentImageIndexes[productId] + 1}/${product.images.length}`;
+            }
+        }
+
+        // Variables pour gérer les images supplémentaires
+        let additionalImages = [];
+
+        function addAdditionalImage() {
+            const urlInput = document.getElementById('additionalImageUrl');
+            
+            if (urlInput.value) {
+                additionalImages.push(urlInput.value);
+                urlInput.value = '';
+                updateAdditionalImagesList();
+            } else {
+                alert('Veuillez saisir une URL d\'image');
+            }
+        }
+
+        function updateAdditionalImagesList() {
+            const imagesList = document.getElementById('additionalImagesList');
+            imagesList.innerHTML = additionalImages.map((image, index) => `
+                <div class="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg">
+                    <img src="${image}" alt="Image ${index + 1}" class="w-16 h-16 object-cover rounded">
+                    <div class="flex-1">
+                        <p class="text-sm text-gray-600">Image supplémentaire ${index + 1}</p>
+                        <p class="text-xs text-gray-400 truncate">${image.substring(0, 50)}...</p>
+                    </div>
+                    <button type="button" onclick="removeAdditionalImage(${index})" class="text-red-600 hover:text-red-800 transition duration-300">
+                        🗑️
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function removeAdditionalImage(index) {
+            additionalImages.splice(index, 1);
+            updateAdditionalImagesList();
+        }
+
+        function addProduct(event) {
+            event.preventDefault();
+            const name = document.getElementById('productName').value;
+            const price = parseInt(document.getElementById('productPrice').value);
+            const description = document.getElementById('productDescription').value;
+            const mainImage = document.getElementById('mainImageUrl').value;
+            
+            // Créer le tableau d'images avec l'image principale en premier
+            const allImages = [mainImage, ...additionalImages];
+            
+            const newProduct = {
+                id: nextProductId++,
+                name: name,
+                price: price,
+                image: "🌸", // Emoji par défaut
+                images: allImages,
+                links: [], // Pas de liens pour simplifier
+                description: description
+            };
+            
+            products.push(newProduct);
+            renderProducts();
+            updateAdminView();
+            
+            // Reset form et variables
+            event.target.reset();
+            additionalImages = [];
+            updateAdditionalImagesList();
+        }
+
+        function deleteProduct(id) {
+            if (confirm('Êtes-vous sûr de vouloir supprimer ce produit ?')) {
+                products = products.filter(p => p.id !== id);
+                renderProducts();
+                updateAdminView();
+            }
+        }
+
+        function updateAdminView() {
+            document.getElementById('productCount').textContent = products.length;
+            
+            const adminList = document.getElementById('adminProductsList');
+            adminList.innerHTML = products.map(product => `
+                <tr>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <span class="text-2xl">${product.image}</span>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                        ${product.name}
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                        ${product.price} dh
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                        <button onclick="deleteProduct(${product.id})" class="text-red-600 hover:text-red-900 transition duration-300">
+                            🗑️ Supprimer
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Gestion du panier
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+            
+            showCartModal();
+        }
+
+        function showCartModal() {
+            const modal = document.getElementById('cartModal');
+            const cartItems = document.getElementById('cartItems');
+            const cartTotal = document.getElementById('cartTotal');
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p class="text-gray-500">Votre panier est vide</p>';
+                cartTotal.textContent = '0 dh';
+            } else {
+                cartItems.innerHTML = cart.map(item => `
+                    <div class="flex justify-between items-center py-2 border-b">
+                        <div class="flex items-center">
+                            <span class="text-xl mr-2">${item.image}</span>
+                            <div>
+                                <div class="font-medium">${item.name}</div>
+                                <div class="text-sm text-gray-500">Quantité: ${item.quantity}</div>
+                            </div>
+                        </div>
+                        <div class="text-black font-bold tracking-wide">${item.price * item.quantity} dh</div>
+                    </div>
+                `).join('');
+                
+                const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+                cartTotal.textContent = total + ' dh';
+            }
+            
+            modal.classList.remove('hidden');
+        }
+
+        function closeCart() {
+            document.getElementById('cartModal').classList.add('hidden');
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert('Votre panier est vide');
+                return;
+            }
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            alert(`Merci pour votre commande ! Total: ${total} dh\n\nCeci est une démonstration. Dans une vraie boutique, vous seriez redirigé vers le paiement.`);
+            cart = [];
+            closeCart();
+        }
+
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', function() {
+            renderProducts();
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9698870fd4b51896',t:'MTc1NDI1MjU1MS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
+
+
